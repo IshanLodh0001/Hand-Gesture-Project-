@@ -1,0 +1,8 @@
+Flask
+opencv-python
+mediapipe==0.10.21
+tensorflow==2.15.1
+numpy
+pandas
+flask-cors
+gunicorn

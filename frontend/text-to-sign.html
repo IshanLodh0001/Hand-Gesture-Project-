@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>Text to sign · ISL Translator</title></head><body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">ISL Translator</a>
+  <nav class="site" aria-label="Main">
+    <a href="text-to-sign.html" aria-current="page">Text to sign</a>
+    <a href="sign-to-text.html">Sign to text</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+  <div class="page-head">
+    <h1>Text to sign</h1>
+    <p>Type a sentence or press Speak. Words with a sign play as signs; other words are spelled letter by letter.</p>
+  </div>
+  <div class="tool">
+    <form class="panel" id="form" autocomplete="off">
+      <label class="field" for="text">What do you want to sign?</label>
+      <input type="text" id="text" placeholder="For example: thank you" maxlength="300">
+      <div class="actions">
+        <button class="btn accent" type="submit" id="convert">Show signs</button>
+        <button class="btn ghost" type="button" id="speak" aria-pressed="false">Speak</button>
+        <button class="btn ghost" type="button" id="voice" aria-pressed="true">Voice: on</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="hint" id="speech-hint" hidden></p>
+    </form>
+    <section aria-label="Sign player">
+      <div class="stage" id="stage"><p class="empty">Signs appear here after you press Show signs.</p></div>
+      <div class="caption"><strong id="label">&nbsp;</strong><span id="group"></span></div>
+      <div class="controls" id="controls" hidden>
+        <button class="btn ghost" type="button" id="prev">Previous</button>
+        <button class="btn" type="button" id="play">Pause</button>
+        <button class="btn ghost" type="button" id="next">Next</button>
+      </div>
+      <div class="strip" id="strip" aria-label="Sign sequence"></div>
+      <p class="note" id="skipped" hidden></p>
+    </section>
+  </div>
+</div></main>
+<footer class="site"><div class="wrap">Academic prototype. Only the signs in the built-in vocabulary are recognised.</div></footer>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/text2sign.js"></script></body></html>

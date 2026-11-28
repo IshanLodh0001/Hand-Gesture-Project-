@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>Indian Sign Language Translator</title>
+<meta name="description" content="Translate text and speech into Indian Sign Language, or read signs through your camera.">
+</head><body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">ISL Translator</a>
+  <nav class="site" aria-label="Main">
+    <a href="text-to-sign.html">Text to sign</a>
+    <a href="sign-to-text.html">Sign to text</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Indian Sign Language, in both directions.</h1>
+      <p class="lede">Type or speak to see the signs. Sign at your camera to read the words.</p>
+    </div>
+    <figure class="chart">
+      <img data-api-src="/api/chart" alt="Reference chart of Indian Sign Language gestures for the numbers 1 to 9 and the letters A to Z">
+      <figcaption>ISL gestures for numbers and the alphabet</figcaption>
+    </figure>
+  </section>
+  <section class="routes" aria-label="Choose a translator">
+    <a class="route text" href="text-to-sign.html">
+      <div><h2>Text to sign</h2><p>Type a sentence or say it aloud and watch each sign play in order.</p></div>
+      <span class="go">Open text to sign</span>
+    </a>
+    <a class="route sign" href="sign-to-text.html">
+      <div><h2>Sign to text</h2><p>Hold a sign up to your camera and read what it means.</p></div>
+      <span class="go">Open sign to text</span>
+    </a>
+  </section>
+</div></main>
+<footer class="site"><div class="wrap">Academic prototype. Only the signs in the built-in vocabulary are recognised.</div></footer>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+</body></html>

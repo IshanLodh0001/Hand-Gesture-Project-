@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>Sign to text · ISL Translator</title></head><body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html">ISL Translator</a>
+  <nav class="site" aria-label="Main">
+    <a href="text-to-sign.html">Text to sign</a>
+    <a href="sign-to-text.html" aria-current="page">Sign to text</a>
+  </nav>
+</div></header>
+<main><div class="wrap">
+  <div class="page-head">
+    <h1>Sign to text</h1>
+    <p>Start the camera, hold one sign steady in good light, and the detected letter or number appears on the video.</p>
+  </div>
+  <div class="tool">
+    <div class="panel">
+      <div class="actions" style="margin-top:0">
+        <button class="btn accent" id="start" type="button">Start camera</button>
+        <button class="btn ghost" id="stop" type="button" disabled>Stop</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+    <div class="feed">
+      <p class="empty" id="feed-empty">The camera view appears here after you press Start camera.</p>
+      <img id="feed" alt="Live camera view with detected sign" hidden>
+    </div>
+  </div>
+
+  <section class="reference" aria-labelledby="ref-title">
+    <h2 id="ref-title">Which sign is which</h2>
+    <p>Each tile shows the hand sign for a number or letter. Match your hand to a tile before you start the camera.</p>
+    <a href="img/isl-chart.png" target="_blank" rel="noopener" class="ref-link">
+      <img src="img/isl-chart.png" alt="Chart of Indian Sign Language hand signs for the numbers 1 to 9 and the letters A to Z, each labelled">
+    </a>
+    <p class="hint">Select the chart to open it full size.</p>
+  </section>
+</div></main>
+<footer class="site"><div class="wrap">Academic prototype. Only the signs in the built-in vocabulary are recognised.</div></footer>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/sign2text.js"></script></body></html>

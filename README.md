@@ -278,7 +278,7 @@ However, cloud hosting platforms such as Render and Railway generally do not pro
 | Functionality | Local Deployment | Cloud Deployment |
 |---|---|---|
 | 📝 Text-to-Sign | ✅ Supported | ✅ Supported |
-| 📸 Sign-to-Text | ✅ Supported with webcam access | ❌ Not supported with the current server-side webcam implementation |
+| 📸 Sign-to-Text | ✅ Supported with webcam access | ✅ Supported |
 
 ### 💡 Proposed Improvement
 

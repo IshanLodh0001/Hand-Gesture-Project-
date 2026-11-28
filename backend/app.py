@@ -23,6 +23,7 @@ except Exception as exc:  # pragma: no cover
     SIGN2TEXT_ERROR = str(exc)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FRONTEND_DIR = os.path.abspath(os.path.join(BASE_DIR, "..", "frontend"))
 STATIC_DIR = os.path.join(BASE_DIR, "static")
 
 app = Flask(__name__, static_folder=STATIC_DIR, static_url_path="/static")
@@ -70,6 +71,14 @@ def video_feed():
         return jsonify(error="Sign-to-text is unavailable: " + SIGN2TEXT_ERROR), 503
     return Response(generate_frames(), mimetype="multipart/x-mixed-replace; boundary=frame")
 
+@app.get("/")
+def frontend_home():
+    return send_from_directory(FRONTEND_DIR, "index.html")
+
+
+@app.get("/<path:path>")
+def frontend_files(path):
+    return send_from_directory(FRONTEND_DIR, path)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)),

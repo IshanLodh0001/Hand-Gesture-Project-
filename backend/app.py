@@ -16,10 +16,10 @@ from flask_cors import CORS
 
 from text2sign_service import TextToSign
 
-try:  # heavy imports (OpenCV / TensorFlow / MediaPipe) - keep text2sign usable if they fail
-    from sign2text.camera_stream import generate_frames
-except Exception as exc:  # pragma: no cover
-    generate_frames = None
+try:
+    from sign2text.camera_stream import predict_frame
+except Exception as exc:
+    predict_frame = None
     SIGN2TEXT_ERROR = str(exc)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -65,11 +65,24 @@ def text2sign():
     return jsonify(translator.convert(text))
 
 
-@app.get("/video_feed")
-def video_feed():
-    if generate_frames is None:
-        return jsonify(error="Sign-to-text is unavailable: " + SIGN2TEXT_ERROR), 503
-    return Response(generate_frames(), mimetype="multipart/x-mixed-replace; boundary=frame")
+@app.post("/api/predict-frame")
+def predict_frame_api():
+    if predict_frame is None:
+        return jsonify(error="Sign recognition is unavailable: " + SIGN2TEXT_ERROR), 503
+
+    frame = request.files.get("frame")
+    if frame is None:
+        return jsonify(error="No camera frame was received."), 400
+
+    try:
+        result = predict_frame(frame.read())
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
+    except Exception:
+        app.logger.exception("Camera frame prediction failed")
+        return jsonify(error="Could not process the camera frame."), 500
+
+    return jsonify(result)
 
 @app.get("/")
 def frontend_home():

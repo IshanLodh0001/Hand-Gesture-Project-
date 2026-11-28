@@ -7,6 +7,7 @@ import numpy as np
 import pandas as pd
 import string
 from collections import deque
+import threading
 
 # ---------------- SETTINGS ----------------
 prediction_history = deque(maxlen=10)
@@ -121,3 +122,49 @@ def generate_frames():
 
             yield (b'--frame\r\n'
                    b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
+
+# Used by the deployed site: the browser sends camera frames to this backend.
+_frame_hands = mp_hands.Hands(
+    static_image_mode=True,
+    model_complexity=0,
+    max_num_hands=1,
+    min_detection_confidence=0.5
+)
+_frame_lock = threading.Lock()
+
+
+def predict_frame(frame_bytes):
+    """Recognize a sign in one JPEG frame sent by the browser."""
+    encoded = np.frombuffer(frame_bytes, dtype=np.uint8)
+    image = cv2.imdecode(encoded, cv2.IMREAD_COLOR)
+
+    if image is None:
+        raise ValueError("Could not read the camera frame.")
+
+    rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+
+    # MediaPipe and the model are shared by requests, so process one frame at a time.
+    with _frame_lock:
+        results = _frame_hands.process(rgb)
+
+        if not results.multi_hand_landmarks:
+            return {"label": None, "confidence": 0}
+
+        landmarks = results.multi_hand_landmarks[0]
+        points = calc_landmark_list(image, landmarks)
+        processed = pre_process_landmark(points)
+
+        if not processed or max(map(abs, processed)) == 0:
+            return {"label": None, "confidence": 0}
+
+        predictions = model.predict(
+            np.asarray([processed], dtype=np.float32),
+            verbose=0
+        )[0]
+
+    confidence = float(np.max(predictions))
+    if confidence < 0.8:
+        return {"label": None, "confidence": confidence}
+
+    label = alphabet[int(np.argmax(predictions))]
+    return {"label": label, "confidence": confidence}

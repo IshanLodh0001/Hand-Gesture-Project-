@@ -5,15 +5,66 @@
   var status = $("status");
   var startBtn = $("start");
   var stopBtn = $("stop");
+  var currentLetter = $("current-letter");
+  var wordOutput = $("recognized-word");
   var canvas = document.createElement("canvas");
+
   var stream = null;
   var timer = null;
   var sending = false;
   var api = window.ISL_API || "";
+  var builtWord = "";
+  var candidate = "";
+  var candidateSince = 0;
+  var lastAddedLetter = "";
+  var missedFrames = 0;
+  var stableForMs = 1000;
 
   function setStatus(message, kind) {
     status.textContent = message;
     status.dataset.kind = kind || "info";
+  }
+
+  function renderWord() {
+    wordOutput.textContent = builtWord || "Your letters will appear here";
+  }
+
+  function handlePrediction(result) {
+    var label = result.label ? String(result.label).toUpperCase() : "";
+
+    if (!label) {
+      missedFrames += 1;
+      candidate = "";
+      candidateSince = 0;
+      currentLetter.textContent = "—";
+
+      // Briefly lowering the hand allows the same character to be entered again.
+      if (missedFrames >= 3) lastAddedLetter = "";
+
+      setStatus("Camera is live. Hold one sign steady in view.");
+      return;
+    }
+
+    missedFrames = 0;
+    currentLetter.textContent = label;
+
+    if (candidate !== label) {
+      candidate = label;
+      candidateSince = Date.now();
+      setStatus("Detected: " + label + ". Hold it steady to add it.");
+      return;
+    }
+
+    var stableLongEnough = Date.now() - candidateSince >= stableForMs;
+    if (stableLongEnough && lastAddedLetter !== label) {
+      builtWord += label;
+      renderWord();
+      lastAddedLetter = label;
+      setStatus("Added " + label + " to the word.");
+      return;
+    }
+
+    setStatus("Detected: " + label);
   }
 
   async function sendFrame() {
@@ -45,11 +96,7 @@
         throw new Error(result.error || "Frame recognition failed.");
       }
 
-      setStatus(
-        result.label
-          ? "Detected: " + result.label
-          : "Camera is live. Hold one sign steady in view."
-      );
+      handlePrediction(result);
     } catch (error) {
       setStatus(error.message || "Could not send a camera frame.", "error");
     } finally {
@@ -102,10 +149,28 @@
     empty.hidden = false;
     startBtn.disabled = false;
     stopBtn.disabled = true;
+    currentLetter.textContent = "—";
     setStatus("Camera stopped.");
   }
+
+  $("add-space").addEventListener("click", function () {
+    if (builtWord && !builtWord.endsWith(" ")) builtWord += " ";
+    renderWord();
+  });
+
+  $("delete-letter").addEventListener("click", function () {
+    builtWord = builtWord.slice(0, -1);
+    renderWord();
+  });
+
+  $("clear-word").addEventListener("click", function () {
+    builtWord = "";
+    renderWord();
+  });
 
   startBtn.addEventListener("click", start);
   stopBtn.addEventListener("click", stop);
   window.addEventListener("pagehide", stop);
+
+  renderWord();
 })();
